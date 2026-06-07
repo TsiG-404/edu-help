@@ -1,0 +1,195 @@
+/* =========================================
+   Βασικό Reset & Διάταξη
+   ========================================= */
+   :host {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e272e;
+    color: #ecf0f1;
+  }
+  
+  /* =========================================
+     Navbar (Μπάρα Πλοήγησης)
+     ========================================= */
+  .navbar { background-color: #2c3e50; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.5); z-index: 100; }
+  .navbar-brand { font-size: 1.5rem; font-weight: bold; color: #00d8d6; cursor: pointer; }
+  .navbar-menu { display: flex; align-items: center; gap: 20px; }
+  .nav-item { cursor: pointer; font-size: 0.95rem; transition: color 0.3s; }
+  .nav-item:hover { color: #fff; }
+  .badges-highlight { color: #ffd32a; font-weight: bold; }
+  .messages-container { position: relative; cursor: pointer; font-size: 1.2rem; }
+  .notification-dot { position: absolute; top: -4px; right: -6px; width: 10px; height: 10px; background-color: #ff3f34; border-radius: 50%; box-shadow: 0 0 8px #ff3f34; animation: pulse 1s infinite; }
+  @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+  .profile-pic { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #00d8d6; object-fit: cover; }
+  
+  /* =========================================
+     Οθόνες Μενού (UI)
+     ========================================= */
+  .screen-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #2c3e50; text-align: center; padding: 20px; }
+  .game-container { flex: 1; display: flex; flex-direction: column; }
+  
+  .game-title { font-size: 4rem; color: #00d8d6; margin-bottom: 10px; letter-spacing: 2px; }
+  .game-subtitle { font-size: 1.2rem; color: #bdc3c7; margin-bottom: 40px; }
+  .section-title { font-size: 3rem; color: white; margin-bottom: 10px; }
+  .section-subtitle { color: #bdc3c7; margin-bottom: 30px; font-size: 1.1rem; }
+  
+  /* Κουμπιά */
+  .primary-btn { background-color: #0be881; color: #1e272e; font-size: 1.5rem; font-weight: bold; padding: 15px 40px; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(11, 232, 129, 0.4); transition: all 0.2s; }
+  .primary-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(11, 232, 129, 0.6); }
+  .secondary-btn { background-color: #34495e; color: white; font-size: 1.2rem; padding: 10px 20px; border: 2px solid #7f8c8d; border-radius: 10px; cursor: pointer; transition: all 0.2s; }
+  .secondary-btn:hover { background-color: #e74c3c; border-color: #e74c3c; }
+  .pause-btn { background: #34495e; color: white; border: 1px solid #7f8c8d; padding: 5px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  
+/* Grid Επιλογής Πίστας */
+.levels-grid { 
+   display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 600px; 
+   max-height: 55vh; /* Βάζουμε όριο ύψους */
+   overflow-y: auto; /* Ενεργοποιούμε το SCROLL */
+   padding-right: 10px; /* Δίνουμε λίγο χώρο στα δεξιά για να μην κολλάει η μπάρα στα κουμπιά */
+ }
+ 
+ /* Custom Scrollbar για το μενού των Levels (ίδια με το Leaderboard) */
+ .levels-grid::-webkit-scrollbar { width: 10px; }
+ .levels-grid::-webkit-scrollbar-track { background: #1a252f; border-radius: 10px; }
+ .levels-grid::-webkit-scrollbar-thumb { background: #00d8d6; border-radius: 10px; }
+ .levels-grid::-webkit-scrollbar-thumb:hover { background: #0be881; }
+ 
+ .level-card { display: flex; align-items: center; padding: 15px 20px; background-color: #34495e; border: none; border-left: 8px solid #00d8d6; border-radius: 10px; cursor: pointer; transition: all 0.2s; text-align: left; }
+ .level-card:not(.locked):hover { transform: translateY(-3px); background-color: #3b536b; }
+ .level-card.locked { background-color: #1a252f; border-left-color: #7f8c8d; opacity: 0.6; cursor: not-allowed; }
+ .level-icon { font-size: 2rem; margin-right: 20px; width: 40px; text-align: center; }
+ .level-info { display: flex; flex-direction: column; }
+ .level-num { font-size: 0.9rem; color: #bdc3c7; font-weight: bold; text-transform: uppercase; }
+ .level-name { font-size: 1.3rem; color: white; font-weight: bold; }
+  
+  /* Χρονόμετρο & Pause Overlay */
+  .timer-badge { position: absolute; top: 15px; right: 20px; background: #ff3f34; color: white; font-weight: bold; font-size: 1.5rem; padding: 5px 15px; border-radius: 10px; border: 2px solid white; }
+  .pause-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  
+  /* =========================================
+     Header Παιχνιδιού (Μπάρα Προόδου)
+     ========================================= */
+  .game-header { text-align: center; padding: 15px; background: #2c3e50; border-bottom: 2px solid #1e272e; z-index: 50; position: relative; }
+  .meter-container { width: 60%; margin: 10px auto 0; background: #808e9b; height: 20px; border-radius: 10px; overflow: hidden; border: 2px solid #d2dae2; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); }
+  .cohesion-bar { height: 100%; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.5s; }
+  
+  /* =========================================
+     Χώρος Εργασίας (Τάξη 2.5D & Inventory)
+     ========================================= */
+  .workspace { display: flex; flex: 1; padding: 0; overflow: hidden; position: relative; }
+  .sidebar { width: 220px; background: #34495e; padding: 20px; display: flex; flex-direction: column; gap: 15px; border-right: 4px solid #1e272e; box-shadow: 5px 0 15px rgba(0,0,0,0.3); z-index: 50; min-height: 100%; }
+  .sidebar h3 { margin-top: 0; font-size: 1.1rem; text-align: center; color: #d2dae2; border-bottom: 1px solid #1e272e; padding-bottom: 10px;}
+  
+  .classroom-wrapper {
+    flex: 1; display: flex; justify-content: center; align-items: center; perspective: 1200px;
+    background-image: url('../assets/class.png'); 
+    background-size: cover; background-position: center; background-repeat: no-repeat; position: relative;
+  }
+  .classroom-wrapper::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.3); z-index: 0; }
+  
+  .classroom { 
+    width: 520px; height: 380px; background: rgba(149, 165, 166, 0.2); backdrop-filter: blur(2px);
+    border-radius: 10px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); 
+    gap: 15px; padding: 20px; border: 4px solid rgba(255, 255, 255, 0.2); box-shadow: 0 30px 40px rgba(0,0,0,0.6);
+    transform: rotateX(55deg) rotateZ(-10deg); transform-style: preserve-3d; transition: transform 0.5s ease; z-index: 10;
+  }
+  
+  .zone { 
+    background-image: url('../assets/sd.png'); background-size: contain; background-repeat: no-repeat; background-position: center;
+    background-color: transparent; border: 2px dashed rgba(255, 255, 255, 0.4); border-radius: 8px; 
+    display: flex; justify-content: center; align-items: center; position: relative; transform-style: preserve-3d; transition: border 0.3s;
+  }
+  .zone.teacher-desk { background-image: url('../assets/td.png'); border: none; transform: translateZ(10px); }
+  .zone.window { border: 2px dashed #0be881; }
+  .zone.window::before { content: 'Παράθυρο'; position: absolute; bottom: -20px; font-size: 0.7rem; color: #0be881; font-weight: bold; }
+  
+  /* =========================================
+     Μαθητές & Name Tags
+     ========================================= */
+  .student { 
+    width: 60px; height: 100px; background-color: transparent; background-size: contain; background-repeat: no-repeat; background-position: bottom center;
+    border-radius: 10px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; 
+    cursor: grab; font-weight: bold; user-select: none; position: relative;
+    transform: rotateX(-55deg) translateZ(30px); filter: drop-shadow(0 15px 10px rgba(0,0,0,0.5)); transition: transform 0.2s, filter 0.2s;
+  }
+  
+  /* Εικόνες Μαθητών */
+  #george { background-image: url('../assets/m.png'); }
+  #anna { background-image: url('../assets/w.png'); }
+  #nick { background-image: url('../assets/nick.png'); }
+  #maria { background-image: url('../assets/maria.png'); }
+  #eleni { background-image: url('../assets/eleni.png'); }
+  #dimitris { background-image: url('../assets/dimitris.png'); }
+  
+  .name-tag {
+    background: rgba(0, 0, 0, 0.8); color: white; padding: 3px 8px; border-radius: 12px; font-size: 0.75rem;
+    position: absolute; top: -25px; white-space: nowrap; pointer-events: none; 
+  }
+  
+  /* Χρώματα στις ταμπέλες (Name Tags) ανάλογα με τη δυσκολία */
+  #george .name-tag { border-bottom: 3px solid #ff3f34; }   /* Κόκκινο (ΔΕΠΥ) */
+  #anna .name-tag { border-bottom: 3px solid #575fcf; }     /* Μπλε (Δυσλεξία) */
+  #nick .name-tag { border-bottom: 3px solid #00d8d6; }     /* Γαλάζιο (ΔΑΦ) */
+  #maria .name-tag { border-bottom: 3px solid #8c7ae6; }    /* Μωβ (Όραση) */
+  #eleni .name-tag { border-bottom: 3px solid #e84393; }    /* Ροζ (Κινητική) */
+  #dimitris .name-tag { border-bottom: 3px solid #e67e22; } /* Πορτοκαλί (Διαγωγή) */
+  
+  .sidebar .student { transform: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); height: 90px; width: 100%; margin: 0 auto; background-position: center; }
+  
+  /* =========================================
+     Angular CDK Drag & Drop Εφέ
+     ========================================= */
+  .cdk-drag-preview { box-sizing: border-box; border-radius: 10px; box-shadow: 0 25px 15px rgba(0,0,0,0.6); transform: scale(1.1); }
+  .cdk-drag-placeholder { opacity: 0; }
+  .cdk-drag-animating { transition: transform 250ms cubic-bezier(0, 0, 0.2, 1); }
+
+
+  /* =========================================
+   Leaderboard Styles & Scrollbar
+   ========================================= */
+.leaderboard-list {
+   background-color: #1a252f;
+   width: 100%;
+   max-width: 600px;
+   max-height: 55vh; /* Αυτό περιορίζει το ύψος και... */
+   overflow-y: auto; /* ...αυτό ενεργοποιεί το SCROLL! */
+   border-radius: 15px;
+   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+   border: 2px solid #34495e;
+   margin-bottom: 25px;
+ }
+ 
+ /* Custom Scrollbar για να ταιριάζει με το παιχνίδι */
+ .leaderboard-list::-webkit-scrollbar {
+   width: 10px;
+ }
+ .leaderboard-list::-webkit-scrollbar-track {
+   background: #1a252f;
+   border-radius: 10px;
+ }
+ .leaderboard-list::-webkit-scrollbar-thumb {
+   background: #00d8d6;
+   border-radius: 10px;
+ }
+ .leaderboard-list::-webkit-scrollbar-thumb:hover {
+   background: #0be881;
+ }
+ 
+ /* Στοιχεία της λίστας */
+ .leaderboard-item {
+   display: flex; justify-content: space-between; align-items: center;
+   padding: 15px 20px; border-bottom: 1px solid #34495e; transition: background-color 0.2s;
+ }
+ .leaderboard-item:hover { background-color: #2c3e50 !important; }
+ 
+ .lb-left { display: flex; align-items: center; gap: 15px; }
+ .lb-rank { font-size: 1.2rem; font-weight: bold; color: #7f8c8d; width: 25px; text-align: right; }
+ .lb-badge { font-size: 2rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+ .lb-name { font-size: 1.5rem; font-weight: bold; color: white; }
+ 
+ .lb-right { display: flex; flex-direction: column; align-items: flex-end; }
+ .lb-score { font-size: 1.5rem; font-weight: bold; color: #0be881; }
+ .lb-date { font-size: 0.8rem; color: #95a5a6; }
